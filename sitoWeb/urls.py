@@ -22,8 +22,9 @@ from loginPage import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
-    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
-    path('', auth_views.LoginView.as_view(template_name='index.html'), name='index'),
-    path('modulo/', views.compila_modulo, name='compila_modulo'),
+    path('logout/', auth_views.LogoutView.as_view(next_page='/'), name='logout'),
+    path('', views.index, name='index'),
+    path('modulo/', views.test_view, name='test_view'),
     path('registrazione/', views.registrazione, name='registrazione'),
+    path('risultato/<int:pk>/', views.risultato_view, name='pagina_risultato'),
 ]

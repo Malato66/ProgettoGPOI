@@ -27,9 +27,26 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
-LOGIN_REDIRECT_URL = '/modulo/'
+LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/login/'
 
+STATIC_URL = 'static/'
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
+# 1. Autorizza l'host di ngrok (e localhost)
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    '.ngrok-free.dev',  # Il punto iniziale autorizza qualsiasi sottodominio ngrok-free.dev
+]
+
+# 2. Autorizza i form (POST/CSRF) provenienti da HTTPS su ngrok
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.ngrok-free.dev',
+]
 
 # Application definition
 

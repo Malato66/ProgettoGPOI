@@ -1,4 +1,4 @@
 from django.contrib import admin
-from .models import RispostaForm
+from .models import RisultatoTest
 
-admin.site.register(RispostaForm)
+admin.site.register(RisultatoTest)

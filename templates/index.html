@@ -1,25 +1,116 @@
+<!-- {% load static %}
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <title>La mia App</title>
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
+
     {% if user.is_authenticated %}
         <h1>Bentornato, {{ user.username }}!</h1>
-
-        <a href="{% url 'compila_modulo' %}">compila il form</a>
+        <a href="{% url 'test_view' %}">Compila il form</a>
         
-        <!-- Area riservata agli utenti loggati -->
         <form action="{% url 'logout' %}" method="post">
             {% csrf_token %}
             <button type="submit">LogOut</button>
         </form>
     {% else %}
         <h1>Benvenuto ospite</h1>
-        <p>Accedi per vedere i contenuti personalizzati.</p>
-        
+        <p>Accedi per compilare il test e aggiungere il tuo punto sulla mappa.</p>
         <a href="{% url 'login' %}">Accedi</a>
     {% endif %}
+
+    <hr>
+
+    <section class="sezione-grafico">
+        <h2>Mappa Politica Collettiva</h2>
+        <p>Test anonimi raccolti finora: <strong>{{ totale_test }}</strong></p>
+
+        <div class="chart-container" style="position: relative; height: 450px; width: 450px; margin: 20px auto;">
+            <canvas id="mappaGlobale"></canvas>
+        </div>
+    </section>
+
+    {{ punti_json|json_script:"dati-punti" }}
+    <script src="{% static 'js/index.js' %}" defer></script>
+
+</body>
+</html>
+ -->
+
+ {% load static %}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mappa Politica Collettiva</title>
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="{% static 'js/index.js' %}" defer></script>
+</head>
+<body>
+
+    <!-- Barra superiore -->
+    <header class="navbar">
+        <div class="nav-brand">Bussola Politica</div>
+        <div class="nav-actions">
+            {% if user.is_authenticated %}
+                <span class="user-greeting">Ciao, <strong>{{ user.username }}</strong></span>
+                <form action="{% url 'logout' %}" method="post" class="inline-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-outline">Esci</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-outline">Accedi</a>
+                <a href="{% url 'registrazione' %}" class="btn-primary-small">Registrati</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Sezione Hero / Invito all'azione -->
+        <section class="hero-card">
+            {% if user.is_authenticated %}
+                <h1>Scopri il tuo posizionamento</h1>
+                <p>Rispondi alle 20 domande del test per calcolare le tue coordinate e aggiungerle in forma anonima alla mappa collettiva.</p>
+                <a href="{% url 'test_view' %}" class="btn-cta">Inizia il Test</a>
+            {% else %}
+                <h1>Esplora la Mappa Politica Collettiva</h1>
+                <p>Visualizza in tempo reale la distribuzione anonima dei risultati. Vuoi scoprire dove ti posizioni tu?</p>
+                <a href="{% url 'login' %}" class="btn-cta">Accedi per fare il test</a>
+            {% endif %}
+        </section>
+
+        <!-- Sezione Grafico -->
+        <section class="chart-card">
+            <div class="chart-header">
+                <h2>Distribuzione dei Risultati</h2>
+                <span class="badge-contatore">Test raccolti: <strong>{{ totale_test }}</strong></span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="mappaGlobale"></canvas>
+            </div>
+
+            <!-- Legenda visiva dei 4 quadranti -->
+            <div class="quadranti-legenda">
+                <span class="q-tag q-as">Sinistra Autoritaria</span>
+                <span class="q-tag q-ad">Destra Autoritaria</span>
+                <span class="q-tag q-ls">Sinistra Libertaria</span>
+                <span class="q-tag q-ld">Destra Libertaria</span>
+            </div>
+        </section>
+    </main>
+
+    {{ punti_json|json_script:"dati-punti" }}
+    {{ partiti_json|json_script:"dati-partiti" }}
+    <script>
+        const STATIC_URL = "{% static '' %}";
+    </script>
+
 </body>
 </html>

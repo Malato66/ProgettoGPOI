@@ -1,11 +1,14 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-class RispostaForm(models.Model):
-    utente = models.ForeignKey(User, on_delete=models.CASCADE) # collega la risposta a chi ha fatto login
-    nome_progetto = models.CharField(max_length=100)
-    descrizione = models.TextField()
+class RisultatoTest(models.Model):
+    utente = models.ForeignKey(User, on_delete=models.CASCADE) # collega il risultato a chi ha fatto login
+    
+    asse_x = models.FloatField()
+    asse_y = models.FloatField()
+
+    risposte_raw = models.JSONField(default=dict)
     data_invio = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.nome_progetto} - {self.utente.username}"
+        return f"{self.utente} - {self.asse_x} - {self.asse_y} - {self.data_invio}"

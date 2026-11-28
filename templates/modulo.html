@@ -1,8 +1,10 @@
+<!-- {% load static %}
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <title>Compila il Modulo</title>
+    <link rel="stylesheet" href="{% static 'css/modulo.css' %}">
 </head>
 <body>
     <h2>Ciao {{ user.username }}, compila i dati:</h2>
@@ -11,5 +13,38 @@
         {{ form.as_p }}
         <button type="submit">Invia Risposte</button>
     </form>
+</body>
+</html> -->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Orientamento Politico</title>
+    <link rel="stylesheet" href="{% static 'css/modulo.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Test di Orientamento Politico</h1>
+        <p class="sottotitolo">Esprimi il tuo grado di accordo con ciascuna affermazione per scoprire la tua posizione sul piano cartesiano.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="domanda-box">
+                    <label class="testo-risposta">{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn-invia">Calcola il mio posizionamento</button>
+        </form>
+    </div>
+
 </body>
 </html>
