@@ -103,7 +103,7 @@ h1 {
     cursor: pointer;
 }
 
-/* Cambia colore all'intero riquadro quando selezionato (supportato da tutti i browser moderni) */
+/* Cambia colore all'intero riquadro quando selezionato */
 .lista-opzioni label:has(input[type="radio"]:checked) {
     background-color: #1d3557;
     color: #ffffff;

@@ -93,8 +93,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     }
                 },
                 y: {
-                    min: -12,
-                    max: 12,
+                    min: -25,
+                    max: 25,
                     title: {
                         display: true,
                         text: "← Libertario   |   Autoritario →",
